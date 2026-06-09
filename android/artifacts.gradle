@@ -1,0 +1,32 @@
+import java.text.SimpleDateFormat
+
+android.applicationVariants.all { variant ->
+    def appName
+
+    if (project.hasProperty("applicationName")) {
+        appName = applicationName
+    } else {
+        appName = parent.name
+    }
+
+    variant.outputs.all {
+        outputFileName = "${appName}-${variant.versionName}(${getDate()}).apk"
+
+    }
+}
+
+static String getDate()
+{
+    String result=""
+
+    try {
+        Calendar c = Calendar.getInstance()
+        SimpleDateFormat df = new SimpleDateFormat("dd-MMM-yyyy")
+        result = df.format(c.getTime())
+    }
+    catch (Exception e)
+    {
+        e.printStackTrace()
+    }
+    return result
+}
