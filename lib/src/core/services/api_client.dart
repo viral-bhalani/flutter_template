@@ -18,7 +18,7 @@ typedef ServerListResponse<T> = ServerResponse<List<T>>;
 typedef UserResponse = ServerResponse<User>;
 typedef EmptyServerResponse = ServerResponse<ServerResponseEmpty?>;
 
-@RestApi(baseUrl: Environment.baseUrl)
+@RestApi()
 abstract class APIClient {
   factory APIClient(Dio dio, {String baseUrl}) = _APIClient;
 

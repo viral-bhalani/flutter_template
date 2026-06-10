@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import '../../../../../core/services/api_error.dart';
 import '../../../login/domain/repositories/authentication_repository.dart';
+import '../../../login/data/repositories/authentication_repository_impl.dart';
 import '../../../../../shared/repositories/session_repository.dart';
 import '../../../../../shared/repositories/user_repository.dart';
 import 'package:formz/formz.dart';
@@ -17,7 +18,7 @@ class SplashCubit extends Cubit<SplashState> {
   })  : _userRepository = userRepository,
         _sessionRepository = sessionRepository,
         _authenticationRepository =
-            authenticationRepository ?? AuthenticationRepository(),
+            authenticationRepository ?? AuthenticationRepositoryImpl(),
         super(const SplashState()) {
     loadData();
   }

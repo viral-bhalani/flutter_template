@@ -53,7 +53,7 @@ extension APIClientX on APIClient {
       ))
       ..interceptors.add(DioInterceptor());
 
-    final restClient = APIClient(dio);
+    final restClient = APIClient(dio, baseUrl: Environment.baseUrl);
     return restClient;
   }
 }

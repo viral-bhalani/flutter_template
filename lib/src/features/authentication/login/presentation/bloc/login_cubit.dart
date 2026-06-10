@@ -14,7 +14,7 @@ class LoginCubit extends Cubit<LoginState> {
     required UserRepository userRepository,
     AuthenticationRepository? repository,
   })  : _userRepository = userRepository,
-        _authenticationRepository = repository ?? AuthenticationRepository(),
+        _authenticationRepository = repository ?? AuthenticationRepositoryImpl(),
         super(const LoginState());
 
   final UserRepository _userRepository;
